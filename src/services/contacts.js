@@ -1,7 +1,34 @@
 import { ContactCollection } from '../db/models/contact.js';
 
-export const getAllContacts = async () => {
-  return await ContactCollection.find();
+export const getAllContacts = async ({
+  page = 1,
+  perPage = 10,
+  sortBy = 'name',
+  sortOrder = 'asc',
+  filter = {},
+}) => {
+  const skip = (page - 1) * perPage;
+
+  const contactsQuery = ContactCollection.find(filter);
+
+  const totalItems = await ContactCollection.countDocuments(filter);
+
+  const contacts = await contactsQuery
+    .sort({ [sortBy]: sortOrder === 'asc' ? 1 : -1 })
+    .skip(skip)
+    .limit(perPage);
+
+  const totalPages = Math.ceil(totalItems / perPage);
+
+  return {
+    data: contacts,
+    page,
+    perPage,
+    totalItems,
+    totalPages,
+    hasPreviousPage: page > 1,
+    hasNextPage: page < totalPages,
+  };
 };
 
 export const getContactById = async (contactId) => {
