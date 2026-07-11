@@ -56,11 +56,13 @@ export const getContactByIdController = async (req, res) => {
     data: contact,
   });
 };
-
 export const createContactController = async (req, res) => {
+  const photo = req.file?.path;
+
   const contact = await createContact({
     ...req.body,
     userId: req.user._id,
+    photo,
   });
 
   res.status(201).json({
@@ -72,7 +74,13 @@ export const createContactController = async (req, res) => {
 
 export const updateContactController = async (req, res) => {
   const { contactId } = req.params;
-  const contact = await updateContact(contactId, req.user._id, req.body);
+  const photo = req.file?.path;
+
+  const updateData = photo
+    ? { ...req.body, photo }
+    : req.body;
+
+  const contact = await updateContact(contactId, req.user._id, updateData);
 
   if (!contact) {
     throw createHttpError(404, 'Contact not found');
