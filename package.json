@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon src/index.js"
+   "dev": "nodemon src/index.js",
+  "build": "npm run build-docs",
+  "build-docs": "redocly bundle --ext json -o docs/swagger.json",
+  "preview-docs": "redocly preview-docs"
   },
   "keywords": [],
   "author": "",
@@ -24,9 +27,11 @@
     "multer": "^2.2.0",
     "multer-storage-cloudinary": "^4.0.0",
     "nodemailer": "^9.0.3",
-    "pino-http": "^11.0.0"
+    "pino-http": "^11.0.0",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
+    "@redocly/cli": "^2.39.0",
     "eslint": "^10.6.0",
     "nodemon": "^3.1.14"
   }

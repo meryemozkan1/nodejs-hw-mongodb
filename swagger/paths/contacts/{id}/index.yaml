@@ -1,0 +1,98 @@
+get:
+  tags:
+    - Contacts
+  summary: Get contact by ID
+  operationId: getContactById
+  security:
+    - bearerAuth: []
+  parameters:
+    - in: path
+      name: contactId
+      required: true
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Successfully found contact
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+                example: 200
+              data:
+                $ref: ../../../components/contact.yaml
+    '401':
+      $ref: ../../../components/responses/401.yaml
+    '404':
+      $ref: ../../../components/responses/404.yaml
+
+patch:
+  tags:
+    - Contacts
+  summary: Update contact
+  operationId: updateContact
+  security:
+    - bearerAuth: []
+  parameters:
+    - in: path
+      name: contactId
+      required: true
+      schema:
+        type: string
+  requestBody:
+    content:
+      multipart/form-data:
+        schema:
+          type: object
+          properties:
+            name:
+              type: string
+            phoneNumber:
+              type: string
+            contactType:
+              type: string
+              enum: [work, home, personal]
+            photo:
+              type: string
+              format: binary
+  responses:
+    '200':
+      description: Successfully updated contact
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+                example: 200
+              data:
+                $ref: ../../../components/contact.yaml
+    '401':
+      $ref: ../../../components/responses/401.yaml
+    '404':
+      $ref: ../../../components/responses/404.yaml
+
+delete:
+  tags:
+    - Contacts
+  summary: Delete contact
+  operationId: deleteContact
+  security:
+    - bearerAuth: []
+  parameters:
+    - in: path
+      name: contactId
+      required: true
+      schema:
+        type: string
+  responses:
+    '204':
+      description: Successfully deleted contact
+    '401':
+      $ref: ../../../components/responses/401.yaml
+    '404':
+      $ref: ../../../components/responses/404.yaml
